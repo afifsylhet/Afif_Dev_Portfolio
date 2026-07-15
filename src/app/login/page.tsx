@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+export const dynamic = "force-dynamic";
+
 function authConfigReady() {
   const hash = process.env.ADMIN_PASSWORD_HASH?.trim().replace(/^["']|["']$/g, "") ?? "";
   return Boolean(process.env.ADMIN_EMAIL?.trim() && hash.startsWith("$2"));

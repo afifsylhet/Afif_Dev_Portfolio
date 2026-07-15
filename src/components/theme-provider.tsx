@@ -83,12 +83,16 @@ export function ThemeProvider({
         ? stored
         : defaultTheme;
 
-    setThemeState(initial);
-    setResolvedTheme(applyTheme(initial));
+    queueMicrotask(() => {
+      setThemeState(initial);
+      setResolvedTheme(applyTheme(initial));
+    });
   }, [defaultTheme, enableSystem, storageKey]);
 
   useEffect(() => {
-    setResolvedTheme(applyTheme(theme, disableTransitionOnChange));
+    queueMicrotask(() => {
+      setResolvedTheme(applyTheme(theme, disableTransitionOnChange));
+    });
     localStorage.setItem(storageKey, theme);
   }, [theme, disableTransitionOnChange, storageKey]);
 
