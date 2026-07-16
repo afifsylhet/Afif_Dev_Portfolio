@@ -73,9 +73,9 @@ export default async function CaseStudyPage({
           <p className="mt-4 text-lg text-fg-muted">{project.description}</p>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {project.tech.map((t) => (
+            {project.tech.map((t, i) => (
               <span
-                key={t}
+                key={`${t}-${i}`}
                 className="rounded-full bg-accent-soft px-3 py-1 font-mono text-xs text-accent"
               >
                 {t}
@@ -132,8 +132,8 @@ export default async function CaseStudyPage({
 
           <Block title="Results">
             <ul className="space-y-2">
-              {cs.results.map((r) => (
-                <li key={r} className="flex gap-2">
+              {cs.results.map((r, i) => (
+                <li key={`result-${i}`} className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
                   <span>{r}</span>
                 </li>
@@ -143,8 +143,8 @@ export default async function CaseStudyPage({
 
           <Block title="Lessons Learned">
             <ul className="space-y-2">
-              {cs.lessons.map((l) => (
-                <li key={l} className="flex gap-2">
+              {cs.lessons.map((l, i) => (
+                <li key={`lesson-${i}`} className="flex gap-2">
                   <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-accent-2" />
                   <span>{l}</span>
                 </li>
@@ -157,3 +157,5 @@ export default async function CaseStudyPage({
     </>
   );
 }
+
+

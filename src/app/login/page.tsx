@@ -9,17 +9,28 @@ export const metadata: Metadata = {
 /** Skip static prerender — next-auth SessionProvider breaks build-time SSG. */
 export const dynamic = "force-dynamic";
 
-function authConfigReady() {
+function getAuthConfig() {
+  const email = process.env.ADMIN_EMAIL?.trim() ?? "";
   const hash =
     process.env.ADMIN_PASSWORD_HASH?.trim().replace(/^["']|["']$/g, "") ?? "";
-  return Boolean(process.env.ADMIN_EMAIL?.trim() && hash.startsWith("$2"));
+
+  if (!email || !hash) {
+    return { ready: false, email, issue: "missing" as const };
+  }
+  if (!hash.startsWith("$2")) {
+    return { ready: false, email, issue: "invalid" as const };
+  }
+  return { ready: true, email, issue: null };
 }
 
 export default function LoginPage() {
+  const auth = getAuthConfig();
+
   return (
     <LoginView
-      configReady={authConfigReady()}
-      adminEmail={process.env.ADMIN_EMAIL?.trim() ?? ""}
+      configReady={auth.ready}
+      configIssue={auth.issue}
+      adminEmail={auth.email}
     />
   );
 }
