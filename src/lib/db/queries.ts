@@ -120,6 +120,10 @@ export async function getResumeUrl(): Promise<string> {
   } catch {
     // fall through
   }
+
+  const envUrl = process.env.NEXT_PUBLIC_RESUME_URL?.trim();
+  if (envUrl) return envUrl;
+
   return profile.resumeUrl;
 }
 

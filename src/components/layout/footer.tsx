@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { navLinks } from "@/lib/data/nav";
+import { navLinks, sectionPath } from "@/lib/data/nav";
 import { profile } from "@/lib/data/profile";
 import { SocialIcons } from "./social-icons";
 
@@ -49,7 +49,7 @@ export function Footer() {
           </a>
           <p className="mt-2 text-sm text-fg-muted">{profile.location}</p>
           <Link
-            href="#home"
+            href={sectionPath("home")}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-fg-muted transition-colors hover:border-accent hover:text-accent"
           >
             <ArrowUp className="h-4 w-4" /> Back to top

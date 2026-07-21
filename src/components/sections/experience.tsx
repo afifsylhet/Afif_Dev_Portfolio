@@ -40,6 +40,16 @@ function Timeline({
               {item.org && (
                 <p className="mt-0.5 text-sm text-fg-muted">{item.org}</p>
               )}
+              {item.summary && (
+                <p className="mt-1 text-sm text-fg-muted">{item.summary}</p>
+              )}
+              {item.highlights && item.highlights.length > 0 && (
+                <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-fg-muted">
+                  {item.highlights.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </Reveal>
         ))}
@@ -63,7 +73,6 @@ export function Experience() {
           title="Software Development"
           icon={Code2}
           items={devExperience}
-          note="This track grows one real row at a time as engagements complete — deliberately not stretched with placeholder roles."
         />
         <Timeline
           title="Professional / Operational (13+ years)"

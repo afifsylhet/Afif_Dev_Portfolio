@@ -137,16 +137,16 @@ JavaScript · TypeScript · React · Next.js · Node.js · Express.js · Go · E
 
 ## Professional Experience
 
-### Freelance / Contract Full-Stack Developer
+### Contract Full-Stack Developer — Hybrid
 
-**2022 – Present** · Remote · Bangladesh
+**DR. IRSHAD ALI HOSPITAL, SYLHET, BANGLADESH**  
+**2022 – Present** · Bangladesh-based, serving internal clients in healthcare, education, and SaaS
 
-- Deliver end-to-end web, mobile, and desktop products for clients across healthcare, education, real estate, and SaaS domains.
-- Design database schemas, REST APIs, and system architecture from requirements through deployment.
-- Build role-based applications with JWT authentication, secure data access, and production-ready error handling.
-- Ship offline-first Electron desktop systems adopted by hospital staff within one week of rollout.
-- Develop multi-tenant backend services in Go serving multiple client organizations from a single codebase.
-- Maintain 20+ shipped projects with separate frontend, backend, and mobile repositories on GitHub.
+- End-to-end delivery: own database schema, REST API, and system architecture from client requirements through production deployment across 20+ shipped projects.
+- Multi-tenant SaaS backend: built a TypeScript/Express + PostgreSQL ERP system serving multiple client organizations from a single codebase, enforcing tenant data isolation at the data layer.
+- Offline-first systems: shipped Electron desktop hospital-management systems with local NeDB storage, adopted by clinical staff within one week of rollout with zero data-loss incidents.
+- Security-first APIs: implemented JWT authentication, RBAC, and bcrypt-hashed credentials across all client applications, with server-side session validation on every protected route.
+- Mobile reliability at scale: built a React Native exam engine with idempotent submission handling and local buffering, eliminating double-scoring and running clean from its first live exam onward.
 
 ---
 

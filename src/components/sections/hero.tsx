@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, FileText, Mail, MapPin, Sparkles } from "lucide-react";
+import { sectionPath } from "@/lib/data/nav";
 import { profile } from "@/lib/data/profile";
-import { RESUME_DOWNLOAD_FILENAME, RESUME_VIEW_PATH } from "@/lib/resume";
+import { RESUME_DOWNLOAD_PATH, RESUME_VIEW_PATH } from "@/lib/resume";
 import { Button } from "@/components/ui/button";
 import { SkillIcon } from "@/components/ui/skill-icon";
 
@@ -15,11 +16,7 @@ const floatingIcons = [
   { slug: "mongodb", bottom: "14%", right: "12%", delay: "2s" },
 ];
 
-export function Hero({
-  resumePdfUrl = profile.resumeUrl,
-}: {
-  resumePdfUrl?: string;
-}) {
+export function Hero() {
   return (
     <section
       id="home"
@@ -88,23 +85,24 @@ export function Hero({
             </div>
 
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="#contact">
+              <Button href={sectionPath("contact")}>
                 Hire Me <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button href="#projects" variant="secondary">
+              <Button href={sectionPath("projects")} variant="secondary">
                 View Projects
               </Button>
               <Button href={RESUME_VIEW_PATH} variant="secondary">
                 <FileText className="h-4 w-4" /> View Resume
               </Button>
               <a
-                href={resumePdfUrl}
-                download={RESUME_DOWNLOAD_FILENAME}
+                href={RESUME_DOWNLOAD_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-transparent px-6 text-sm font-medium text-fg transition-all duration-150 hover:border-accent hover:text-accent hover:-translate-y-0.5"
               >
                 <Download className="h-4 w-4" /> Download PDF
               </a>
-              <Button href="#contact" variant="ghost">
+              <Button href={sectionPath("contact")} variant="ghost">
                 <Mail className="h-4 w-4" /> Contact Me
               </Button>
             </div>

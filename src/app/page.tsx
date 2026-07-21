@@ -12,27 +12,24 @@ import { Contact } from "@/components/sections/contact";
 import {
   getCertifications,
   getProjects,
-  getResumeUrl,
   getSkills,
   getTestimonials,
 } from "@/lib/db/queries";
 
 export default async function Home() {
-  const [projects, resumePdfUrl, skills, testimonials, certifications] =
-    await Promise.all([
-      getProjects(),
-      getResumeUrl(),
-      getSkills(),
-      getTestimonials(),
-      getCertifications(),
-    ]);
+  const [projects, skills, testimonials, certifications] = await Promise.all([
+    getProjects(),
+    getSkills(),
+    getTestimonials(),
+    getCertifications(),
+  ]);
 
   return (
     <>
-      <Navbar resumePdfUrl={resumePdfUrl} />
+      <Navbar />
       <main>
-        <Hero resumePdfUrl={resumePdfUrl} />
-        <About resumePdfUrl={resumePdfUrl} />
+        <Hero />
+        <About />
         <Skills skills={skills} />
         <Experience />
         <Projects projects={projects} />

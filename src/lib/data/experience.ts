@@ -3,9 +3,18 @@ import type { ExperienceItem } from "@/lib/types";
 export const devExperience: ExperienceItem[] = [
   {
     period: "2022 – Present",
-    role: "Freelance / Contract Full-Stack Developer",
-    org: "Building client web, mobile and desktop products",
+    role: "Contract Full-Stack Developer — Hybrid",
+    org: "DR. IRSHAD ALI HOSPITAL, SYLHET, BANGLADESH",
+    summary:
+      "Bangladesh-based, serving internal clients in healthcare, education, and SaaS",
     current: true,
+    highlights: [
+      "End-to-end delivery: own database schema, REST API, and system architecture from client requirements through production deployment across 20+ shipped projects.",
+      "Multi-tenant SaaS backend: built a TypeScript/Express + PostgreSQL ERP system serving multiple client organizations from a single codebase, enforcing tenant data isolation at the data layer.",
+      "Offline-first systems: shipped Electron desktop hospital-management systems with local NeDB storage, adopted by clinical staff within one week of rollout with zero data-loss incidents.",
+      "Security-first APIs: implemented JWT authentication, RBAC, and bcrypt-hashed credentials across all client applications, with server-side session validation on every protected route.",
+      "Mobile reliability at scale: built a React Native exam engine with idempotent submission handling and local buffering, eliminating double-scoring and running clean from its first live exam onward.",
+    ],
   },
 ];
 

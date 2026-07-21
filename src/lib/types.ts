@@ -23,6 +23,8 @@ export interface ExperienceItem {
   period: string;
   role: string;
   org?: string;
+  summary?: string;
+  highlights?: string[];
   current?: boolean;
   mock?: boolean;
 }

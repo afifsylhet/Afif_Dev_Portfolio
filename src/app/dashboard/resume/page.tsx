@@ -36,14 +36,18 @@ export default async function ResumeAdmin() {
       >
         <h3 className="font-display font-semibold text-fg">Set a new resume</h3>
         <p className="text-sm text-fg-muted">
-          Upload your PDF to Cloudinary/UploadThing (or place it in{" "}
-          <code className="font-mono">/public</code>) and paste the URL here. This
-          becomes the active resume everywhere it&apos;s referenced.
+          Paste a <strong className="text-fg">Google Drive share link</strong>{" "}
+          (set to &quot;Anyone with the link can view&quot;), a direct PDF URL
+          (Cloudinary, etc.), or a file in{" "}
+          <code className="font-mono">/public</code>. This becomes the active
+          resume everywhere it&apos;s referenced. You can also set{" "}
+          <code className="font-mono">NEXT_PUBLIC_RESUME_URL</code> in{" "}
+          <code className="font-mono">.env</code>.
         </p>
         <Field
           label="Resume URL"
           name="url"
-          placeholder="https://…/resume.pdf or /resume-afif-ahmed.pdf"
+          placeholder="https://drive.google.com/file/d/…/view?usp=sharing"
           required
         />
         <Field label="Label" name="label" defaultValue="Resume" />

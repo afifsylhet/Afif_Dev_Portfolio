@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ArrowLeft, AlertTriangle, Lock } from "lucide-react";
+import { authUrlMismatchWarning } from "@/lib/auth-env";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { LoginForm } from "@/components/auth/login-form";
 
@@ -15,6 +16,16 @@ export function LoginView({
   configIssue?: "missing" | "invalid" | null;
   adminEmail: string;
 }) {
+  const [urlWarning, setUrlWarning] = useState<string | null>(null);
+
+  useEffect(() => {
+    const warning = authUrlMismatchWarning(
+      process.env.NEXT_PUBLIC_SITE_URL,
+      window.location.origin
+    );
+    setUrlWarning(warning);
+  }, []);
+
   return (
     <AuthProvider>
       <main className="flex min-h-screen items-center justify-center px-6">
@@ -33,6 +44,16 @@ export function LoginView({
           <p className="mt-2 text-sm text-fg-muted">
             Sign in to manage projects, testimonials, skills and messages.
           </p>
+
+          {urlWarning && (
+            <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200">
+              <div className="mb-2 flex items-center gap-2 font-medium">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                URL mismatch — login may fail
+              </div>
+              <p className="text-amber-100/90">{urlWarning}</p>
+            </div>
+          )}
 
           {!configReady && (
             <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200">
@@ -66,8 +87,11 @@ export function LoginView({
               </pre>
               <p className="mt-2 text-xs text-amber-100/80">
                 Also required on Vercel:{" "}
-                <code className="font-mono">NEXTAUTH_URL</code> (your live URL),{" "}
-                <code className="font-mono">NEXTAUTH_SECRET</code>, and{" "}
+                <code className="font-mono">NEXTAUTH_URL</code> must match the
+                exact URL in your browser (e.g.{" "}
+                <code className="font-mono">https://dev.afifahmed.com</code> — no
+                trailing slash), plus{" "}
+                <code className="font-mono">NEXTAUTH_SECRET</code> and{" "}
                 <code className="font-mono">MONGODB_URI</code>.
               </p>
             </div>

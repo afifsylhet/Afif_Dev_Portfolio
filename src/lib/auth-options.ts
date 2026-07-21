@@ -1,6 +1,11 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import {
+  readAdminEmail,
+  readAdminPasswordHash,
+  useSecureAuthCookies,
+} from "@/lib/auth-env";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -16,11 +21,8 @@ export const authOptions: NextAuthOptions = {
 
         if (!email || !password) return null;
 
-        const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-        const adminHash = process.env.ADMIN_PASSWORD_HASH?.trim().replace(
-          /^["']|["']$/g,
-          ""
-        );
+        const adminEmail = readAdminEmail();
+        const adminHash = readAdminPasswordHash();
 
         if (!adminEmail || !adminHash) {
           console.error(
@@ -55,6 +57,7 @@ export const authOptions: NextAuthOptions = {
     signIn: "/login",
   },
   secret: process.env.NEXTAUTH_SECRET,
+  useSecureCookies: useSecureAuthCookies(),
   callbacks: {
     async jwt({ token, user }) {
       if (user) {

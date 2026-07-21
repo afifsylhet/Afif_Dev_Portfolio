@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Code2, Globe2 } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
+import { sectionPath } from "@/lib/data/nav";
 import { profile } from "@/lib/data/profile";
-import { RESUME_DOWNLOAD_FILENAME, RESUME_VIEW_PATH } from "@/lib/resume";
+import { RESUME_DOWNLOAD_PATH, RESUME_VIEW_PATH } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 
 const tabs = [
@@ -25,11 +26,7 @@ const tabs = [
   },
 ];
 
-export function About({
-  resumePdfUrl = profile.resumeUrl,
-}: {
-  resumePdfUrl?: string;
-}) {
+export function About() {
   const [active, setActive] = useState(tabs[0].id);
   const current = tabs.find((t) => t.id === active)!;
 
@@ -76,13 +73,14 @@ export function About({
               View Resume
             </Button>
             <a
-              href={resumePdfUrl}
-              download={RESUME_DOWNLOAD_FILENAME}
+              href={RESUME_DOWNLOAD_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border bg-transparent px-4 text-sm font-medium text-fg transition-all duration-150 hover:border-accent hover:text-accent"
             >
               Download PDF
             </a>
-            <Button href="#contact" variant="secondary" size="sm">
+            <Button href={sectionPath("contact")} variant="secondary" size="sm">
               Contact Me
             </Button>
           </div>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Download, FileText } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
+import { Navbar } from "@/components/layout/navbar";
 import { getResumeUrl } from "@/lib/db/queries";
 import { profile } from "@/lib/data/profile";
-import { RESUME_DOWNLOAD_FILENAME } from "@/lib/resume";
+import { RESUME_DOWNLOAD_PATH } from "@/lib/resume";
+import { resolveResumeUrls } from "@/lib/resume-url";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -13,94 +14,88 @@ export const metadata: Metadata = {
 };
 
 export default async function ResumePage() {
-  const pdfUrl = await getResumeUrl();
+  const sourceUrl = await getResumeUrl();
+  const resume = resolveResumeUrls(sourceUrl);
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-12">
-          <div className="flex min-w-0 items-center gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-accent"
-            >
-              <ArrowLeft className="h-4 w-4 shrink-0" />
-              Back to portfolio
-            </Link>
-            <span className="hidden h-4 w-px bg-border sm:block" aria-hidden />
-            <div className="hidden min-w-0 sm:block">
+    <>
+      <Navbar />
+
+      <div className="min-h-screen bg-background pt-16">
+        <header className="sticky top-16 z-10 border-b border-border bg-background/90 backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-12">
+            <div className="min-w-0">
               <p className="truncate font-display text-sm font-semibold text-fg">
                 {profile.name}
               </p>
               <p className="truncate text-xs text-fg-muted">{profile.role}</p>
             </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                href={resume.openUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                size="sm"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Open PDF
+              </Button>
+              <Button
+                href={RESUME_DOWNLOAD_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="sm"
+              >
+                <Download className="h-4 w-4" />
+                Download PDF
+              </Button>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-[1200px] px-6 py-6 lg:px-12 lg:py-8">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
+            <iframe
+              src={resume.embedUrl}
+              title={`${profile.name} resume`}
+              className="h-[calc(100vh-12rem)] min-h-[32rem] w-full bg-white"
+              allow="autoplay"
+              loading="lazy"
+            />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              href={pdfUrl}
+          {resume.isGoogleDrive && (
+            <p className="mt-4 text-center text-xs text-fg-muted">
+              Resume hosted on Google Drive. If the preview does not load, set sharing
+              to <strong className="text-fg">Anyone with the link can view</strong>,
+              then use Open or Download above.
+            </p>
+          )}
+
+          <p className="mt-4 text-center text-xs text-fg-muted">
+            Markdown version available at{" "}
+            <a
+              href="/resume_of_afif.md"
+              className="text-accent hover:underline"
+              download
+            >
+              resume_of_afif.md
+            </a>
+            {" · "}
+            Resume link:{" "}
+            <a
+              href={resume.openUrl}
               target="_blank"
               rel="noopener noreferrer"
-              variant="secondary"
-              size="sm"
+              className="text-accent hover:underline"
             >
-              <FileText className="h-4 w-4" />
-              Open PDF
-            </Button>
-            <Button href={pdfUrl} download={RESUME_DOWNLOAD_FILENAME} size="sm">
-              <Download className="h-4 w-4" />
-              Download PDF
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[1200px] px-6 py-6 lg:px-12 lg:py-8">
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
-          <object
-            data={pdfUrl}
-            type="application/pdf"
-            className="h-[calc(100vh-9rem)] min-h-[32rem] w-full bg-white"
-            aria-label={`${profile.name} resume PDF`}
-          >
-            <div className="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
-              <FileText className="h-12 w-12 text-accent" />
-              <p className="max-w-md text-sm text-fg-muted">
-                Your browser cannot display the PDF inline. Open or download the
-                file using the buttons above.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Button href={pdfUrl} target="_blank" rel="noopener noreferrer">
-                  Open PDF in new tab
-                </Button>
-                <Button
-                  href={pdfUrl}
-                  download={RESUME_DOWNLOAD_FILENAME}
-                  variant="secondary"
-                >
-                  Download PDF
-                </Button>
-              </div>
-            </div>
-          </object>
-        </div>
-
-        <p className="mt-4 text-center text-xs text-fg-muted">
-          Markdown version available at{" "}
-          <a
-            href="/resume_of_afif.md"
-            className="text-accent hover:underline"
-            download
-          >
-            resume_of_afif.md
-          </a>
-          {" · "}
-          Direct PDF:{" "}
-          <a href={pdfUrl} className="text-accent hover:underline">
-            {pdfUrl}
-          </a>
-        </p>
-      </main>
-    </div>
+              {resume.openUrl}
+            </a>
+          </p>
+        </main>
+      </div>
+    </>
   );
 }

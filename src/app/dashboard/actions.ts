@@ -17,6 +17,7 @@ import { seedDatabase } from "@/lib/db/seed";
 
 function revalidateAll() {
   revalidatePath("/", "layout");
+  revalidatePath("/resume");
   revalidatePath("/dashboard", "layout");
 }
 
